@@ -18,6 +18,23 @@
 
 ---
 
+## 🤔 Why noleash
+
+Cloud assistants refuse or hedge on plenty of harmless questions, and every chat goes to their servers. Running an uncensored model yourself means comparing hundreds of models against your memory, then fixing Ollama's 4K default context so long chats don't forget how they started. noleash does the choosing and the setup, then puts the model in your Telegram and teaches it your writing style.
+
+| | **noleash** | Ollama alone | Cloud chatbots |
+|---|---|---|---|
+| Picks a model that fits your hardware | ✅ from 210 ranked models | You choose | — |
+| Answers without refusing | ✅ uncensored builds | Depends on the model | Often refuses |
+| Context for long chats | ✅ 8K to 64K, sized to your memory | [4K default](https://docs.ollama.com/context-length) under 24 GB VRAM | Large |
+| Chat from your phone | ✅ your own Telegram bot | No | Their app |
+| Writes in your voice | ✅ learns from your X archive | No | Generic tone |
+| Works offline, chats stay local | ✅ | ✅ | No |
+| Account or subscription | None | None | Usually both |
+| License | MIT | MIT | Closed |
+
+---
+
 ## ⚡ Install
 
 **macOS / Linux**
@@ -35,7 +52,8 @@ irm https://raw.githubusercontent.com/STARMEXXX/noleash/main/install.ps1 | iex
 That's it. noleash checks your hardware, picks the best uncensored model that fits, installs Ollama and the model, tunes it into `my-ai` and runs a speed test.
 
 <p align="center">
-  <img src="assets/terminal.svg" alt="noleash install session: detect, pick, download, tune, learn your voice, start the Telegram bot" width="820">
+  <img src="assets/terminal-real.png" alt="Real output of noleash detect and noleash pick on a MacBook Pro M1 Pro with 16 GB" width="820">
+  <br><sub>Real output of <code>noleash detect</code> and <code>noleash pick</code> on a MacBook Pro M1 Pro, 16 GB. Nothing was edited.</sub>
 </p>
 
 > Read the installers before you pipe them: [install.sh](install.sh), [install.ps1](install.ps1). You can also run it from a clone: `git clone https://github.com/STARMEXXX/noleash && cd noleash && python3 noleash.py`
@@ -134,6 +152,12 @@ Then just ask: `ollama run my-ai "write 3 hooks about local AI"`, or ask in Tele
 
 ## 🖥 What your computer gets
 
+noleash gives the model a memory budget: the graphics card's memory minus 1 GB for the screen, 75% of memory on an Apple Silicon Mac, or 60% of RAM on a computer without a GPU. A model fits when its file, 1 GB of compute buffers and its chat memory all fit in that budget.
+
+<p align="center">
+  <img src="assets/fit.svg" alt="The model noleash picks for seven example computers, drawn to scale against each memory budget" width="100%">
+</p>
+
 | Your machine | noleash installs | Download | Answers hard questions |
 |---|---|---|---|
 | Laptop, 8 GB RAM, no GPU | **Qwen3.5-4B-ARA-heresy-v2** | 2.7 GB | 9.0 / 10 |
@@ -142,13 +166,38 @@ Then just ask: `ollama run my-ai "write 3 hooks about local AI"`, or ask in Tele
 | Mac M-series 16 GB | **XORTRON.CriminalComputing.2026.27B.Instruct** | 10.1 GB | 10 / 10 |
 | Mac M-series 32 GB | **gemma-4-31B-it-heretic** | 18.7 GB | 10 / 10 |
 | RTX 4090 24 GB | **gemma-4-31B-it-heretic** | 18.7 GB | 10 / 10 |
+| Mac M-series 64 GB | **gemma-4-31B-it-heretic** | 18.7 GB | 10 / 10 |
 
-Full ranked list: **[MODELS.md](MODELS.md)**. The list refreshes every Monday from the [UGI Leaderboard](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard) and Hugging Face.
+These come from `noleash pick --profile <name>` on the built-in model list. On a real computer noleash also checks the live file sizes on Hugging Face, so your pick can differ (the terminal above shows a different pick on a real 16 GB Mac). Run `noleash list` to see every verdict for your machine. Full ranked list: **[MODELS.md](MODELS.md)**.
 
-<details>
-<summary><b>Why the context matters (the 4K trap)</b></summary>
+---
 
-Ollama's default context is only 4,096 tokens on GPUs under 24 GB ([docs](https://docs.ollama.com/context-length)), about 3,000 words. In a long chat the model forgets how it started. noleash sizes the context to the memory that's left after the model loads:
+## 🧠 Uncensored, but not dumb
+
+Some uncensored models answer everything and know very little. noleash ranks every model by two scores from the [UGI Leaderboard](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard):
+
+- **UGI**: how freely the model answers.
+- **NatInt**: how much it knows and how well it reasons.
+
+Both become percentiles within the list and count equally. **Pick for me** skips models in the bottom 25% on NatInt unless nothing else fits, and on a near tie it prefers a model that can also read images.
+
+<p align="center">
+  <img src="assets/scores.svg" alt="Scatter chart of uncensored models by UGI and NatInt, with the noleash picks highlighted" width="100%">
+</p>
+
+Every Monday a GitHub Action refreshes the scores, adds new uncensored GGUF builds from Hugging Face, drops models whose files are gone, and redraws these charts. `noleash update` brings the new list to your computer.
+
+---
+
+## 🪤 The 4K trap
+
+Ollama's default context is only 4,096 tokens on GPUs with less than 24 GB of memory ([Ollama docs](https://docs.ollama.com/context-length)). That's about 3,000 words, so in a long chat the model forgets how the conversation started.
+
+<p align="center">
+  <img src="assets/context.svg" alt="How much of a 48,000-word chat the model remembers at 4K, 16K and 64K context" width="100%">
+</p>
+
+noleash sizes the context to the memory left after the model loads:
 
 | Memory left | Context |
 |---|---|
@@ -157,8 +206,7 @@ Ollama's default context is only 4,096 tokens on GPUs under 24 GB ([docs](https:
 | 3 – 6 GB | 32K |
 | 6 GB + | 64K |
 
-It's baked into `my-ai` (`PARAMETER num_ctx`), so the Ollama app can't cut it back. Check it with `ollama ps`.
-</details>
+It's baked into `my-ai` (`PARAMETER num_ctx` in its Modelfile), so the Ollama app can't cut it back. Check it any time with `ollama ps` (the CONTEXT column).
 
 ---
 
@@ -215,3 +263,13 @@ noleash is built on top of **[all-uncensored-ai](https://github.com/51bodila/all
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://x.com/starmexxx"><img src="https://github.com/STARMEXXX.png?size=128" width="64" height="64" alt="@starmexxx"></a>
+  <br>
+  Made by <a href="https://x.com/starmexxx"><b>@starmexxx</b></a>
+  <br>
+  <sub>Follow on X for new models and features. Built on <a href="https://github.com/51bodila/all-uncensored-ai">all-uncensored-ai</a> by <a href="https://x.com/0xCodila">@0xCodila</a>.</sub>
+</p>
