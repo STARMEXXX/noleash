@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="assets/banner.webp" alt="Filters off: three AI busts with their eyes pixelated" width="100%">
+</p>
+
+<p align="center">
   <img src="assets/hero.svg" alt="noleash - your own uncensored AI, one command" width="100%">
 </p>
 
