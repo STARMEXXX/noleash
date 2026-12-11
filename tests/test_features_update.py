@@ -47,7 +47,7 @@ class FetchTests(FeatureTest):
         self.assertEqual(url, update.FALLBACK_URL)
         self.assertEqual(seen, [update.PRIMARY_URL, update.FALLBACK_URL])
         self.assertEqual(update.PRIMARY_URL,
-                         "https://raw.githubusercontent.com/GHUSER/noleash/main/data/models.json")
+                         "https://raw.githubusercontent.com/STARMEXXX/noleash/main/data/models.json")
         self.assertEqual(update.FALLBACK_URL, "https://raw.githubusercontent.com/51bodila/all-uncensored-ai/main/data/models.json")
 
     def test_bad_primary_then_bad_fallback(self):

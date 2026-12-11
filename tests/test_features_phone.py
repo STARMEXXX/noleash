@@ -109,7 +109,7 @@ class CmdTests(FeatureTest):
         self.assertEqual(data["pick"]["file"], "mid-4b.Q4_K_M.gguf")
         self.assertEqual(len(data["steps"]), 4)
         self.assertIn("PocketPal AI", data["steps"][0])
-        self.assertEqual(data["site"], "https://github.com/GHUSER/noleash/blob/main/MODELS.md")
+        self.assertEqual(data["site"], "https://github.com/STARMEXXX/noleash/blob/main/MODELS.md")
 
     def test_text_output(self):
         with mock.patch.object(phone, "hf_files", return_value=None):
@@ -117,7 +117,7 @@ class CmdTests(FeatureTest):
         self.assertEqual(code, 0)
         self.assertIn("test-org/mid-4b-GGUF", out)
         self.assertIn("ending in Q6_K.gguf", out)
-        self.assertIn("https://github.com/GHUSER/noleash/blob/main/MODELS.md", out)
+        self.assertIn("https://github.com/STARMEXXX/noleash/blob/main/MODELS.md", out)
         self.assertNotIn("\u2014", out)
 
     def test_unknown_phone_json(self):

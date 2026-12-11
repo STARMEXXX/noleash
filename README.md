@@ -23,13 +23,13 @@
 **macOS / Linux**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/GHUSER/noleash/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/STARMEXXX/noleash/main/install.sh | bash
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://raw.githubusercontent.com/GHUSER/noleash/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/STARMEXXX/noleash/main/install.ps1 | iex
 ```
 
 That's it. noleash checks your hardware, picks the best uncensored model that fits, installs Ollama and the model, tunes it into `my-ai` and runs a speed test.
@@ -38,7 +38,7 @@ That's it. noleash checks your hardware, picks the best uncensored model that fi
   <img src="assets/terminal.svg" alt="noleash install session: detect, pick, download, tune, learn your voice, start the Telegram bot" width="820">
 </p>
 
-> Read the installers before you pipe them: [install.sh](install.sh), [install.ps1](install.ps1). You can also run it from a clone: `git clone https://github.com/GHUSER/noleash && cd noleash && python3 noleash.py`
+> Read the installers before you pipe them: [install.sh](install.sh), [install.ps1](install.ps1). You can also run it from a clone: `git clone https://github.com/STARMEXXX/noleash && cd noleash && python3 noleash.py`
 
 ---
 

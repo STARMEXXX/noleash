@@ -38,7 +38,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-SITE_URL = "https://raw.githubusercontent.com/GHUSER/noleash/main/data/models.json"
+SITE_URL = "https://raw.githubusercontent.com/STARMEXXX/noleash/main/data/models.json"
 HF_API = "https://huggingface.co/api/models/"
 USER_AGENT = "noleash-model-list-updater"
 MAX_BYTES = 20 * 1024 * 1024

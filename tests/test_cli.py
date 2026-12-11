@@ -232,9 +232,9 @@ class InstallFlowTests(unittest.TestCase):
         calls, mods = fakes()
         stdin = "B\nollama run hf.co/test-org/alpha-9b-uncensored-GGUF:Q4_K_M\ny\n"
         code, out, _ = self.run_main(["--profile", "rtx3060"], mods, stdin=stdin)
-        self.browser.assert_called_once_with("https://github.com/GHUSER/noleash/blob/main/MODELS.md")
+        self.browser.assert_called_once_with("https://github.com/STARMEXXX/noleash/blob/main/MODELS.md")
         self.assertEqual(code, 0)
-        self.assertIn("https://github.com/GHUSER/noleash/blob/main/MODELS.md", out)
+        self.assertIn("https://github.com/STARMEXXX/noleash/blob/main/MODELS.md", out)
         self.assertIn(("pull", "hf.co/test-org/alpha-9b-uncensored-GGUF:Q4_K_M", 5.6), calls)
 
     def test_interactive_declined_alternative(self):

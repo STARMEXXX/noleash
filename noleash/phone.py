@@ -13,7 +13,7 @@ import urllib.request
 
 from noleash import ollama, ui
 
-SITE = "https://github.com/GHUSER/noleash/blob/main/MODELS.md"
+SITE = "https://github.com/STARMEXXX/noleash/blob/main/MODELS.md"
 SHARE = {"ios": 0.45, "android": 0.50}
 HF_API = "https://huggingface.co/api/models/"
 

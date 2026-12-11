@@ -12,7 +12,7 @@ You need:
 In the GrokBot desktop app, turn on Execution on this computer (Settings, Computer, Your computer) and leave it on Ask every time. Then paste:
 
 ```
-Connect my local AI to you. Use only the commands of github.com/GHUSER/noleash.
+Connect my local AI to you. Use only the commands of github.com/STARMEXXX/noleash.
 1. Check that noleash works on this computer (noleash --version). If it does not, install it with the one-line command from that repo's README, then run noleash --yes --json to set up my model. Ask me before any download.
 2. Run noleash grokbot --json. It starts a private link to my model, protected by a key. Tell me the address.
 3. Run noleash grokbot key. It copies the key to my clipboard without printing it. Show me your secret field LOCAL_AI_TOKEN so I can paste it there.

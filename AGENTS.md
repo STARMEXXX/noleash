@@ -51,7 +51,7 @@ Ask this, in your own short words:
 
 > How do you want to choose your model?
 > **A) Pick for me.** I choose the strongest model that runs well on this computer.
-> **B) I'll choose myself.** Open https://github.com/GHUSER/noleash/blob/main/MODELS.md , pick a model, and paste its name or its Copy command here.
+> **B) I'll choose myself.** Open https://github.com/STARMEXXX/noleash/blob/main/MODELS.md , pick a model, and paste its name or its Copy command here.
 
 **A) Pick for me**
 
@@ -63,7 +63,7 @@ The JSON has two picks: `pick` is the best **uncensored** model and `original.pi
 
 **B) I'll choose myself**
 
-Give the link https://github.com/GHUSER/noleash/blob/main/MODELS.md and wait. The person pastes a model name or a Copy command such as
+Give the link https://github.com/STARMEXXX/noleash/blob/main/MODELS.md and wait. The person pastes a model name or a Copy command such as
 `ollama run hf.co/<org>/<repo>:Q4_K_M`. Pass it exactly as pasted, in quotes:
 
 ```

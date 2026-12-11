@@ -1,7 +1,7 @@
 #!/bin/sh
 # uncensored-ai installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/GHUSER/noleash/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/STARMEXXX/noleash/main/install.sh | bash
 #
 # What it does (safe to run again, it only updates what it made):
 #   1. Makes sure Python 3.9 or newer exists. If not, it installs uv with the
@@ -23,10 +23,10 @@
 
 set -eu
 
-REPO_URL="${NOLEASH_REPO_URL:-https://github.com/GHUSER/noleash.git}"
-ZIP_URL="${NOLEASH_ZIP_URL:-https://github.com/GHUSER/noleash/archive/refs/heads/main.zip}"
+REPO_URL="${NOLEASH_REPO_URL:-https://github.com/STARMEXXX/noleash.git}"
+ZIP_URL="${NOLEASH_ZIP_URL:-https://github.com/STARMEXXX/noleash/archive/refs/heads/main.zip}"
 UV_INSTALLER_URL="https://astral.sh/uv/install.sh"
-WINDOWS_CMD="irm https://raw.githubusercontent.com/GHUSER/noleash/main/install.ps1 | iex"
+WINDOWS_CMD="irm https://raw.githubusercontent.com/STARMEXXX/noleash/main/install.ps1 | iex"
 MARKER="uncensored-ai launcher (made by install.sh)"
 PATH_MARKER="# added by the uncensored-ai installer"
 
@@ -257,7 +257,7 @@ fetch_fresh_copy() {
     mv "$src_dir" "$new_dir"
     HOW_FETCHED="zip download"
   fi
-  [ -f "$new_dir/noleash.py" ] || die "The downloaded copy has no noleash.py. Please report this at github.com/GHUSER/noleash/issues"
+  [ -f "$new_dir/noleash.py" ] || die "The downloaded copy has no noleash.py. Please report this at github.com/STARMEXXX/noleash/issues"
 }
 
 ensure_app() {

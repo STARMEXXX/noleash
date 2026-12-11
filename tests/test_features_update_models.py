@@ -278,7 +278,7 @@ class RepoFileIsSourceOfTruth(unittest.TestCase):
 
         def fetch(url, timeout=0, retries=0):
             calls.append(url)
-            if "raw.githubusercontent.com/GHUSER" in url:
+            if "raw.githubusercontent.com/STARMEXXX" in url:
                 return site
             return inner(url, timeout, retries)
 
@@ -292,7 +292,7 @@ class RepoFileIsSourceOfTruth(unittest.TestCase):
             self.assertIn("Old-Model-8B", names)
             self.assertIn("Fresh-Heretic-12B", names)
             self.assertNotIn("Site-Only-8B", names)
-            self.assertFalse(any("raw.githubusercontent.com/GHUSER" in c for c in calls))
+            self.assertFalse(any("raw.githubusercontent.com/STARMEXXX" in c for c in calls))
             self.assertIn("Added:", (Path(tmp) / "msg.txt").read_text(encoding="utf-8"))
             # the input file was not touched
             self.assertEqual(json.loads((Path(tmp) / "data" / "models.json").read_text(encoding="utf-8")), hand)
@@ -302,7 +302,7 @@ class RepoFileIsSourceOfTruth(unittest.TestCase):
         inner = make_fetch()
 
         def fetch(url, timeout=0, retries=0):
-            return site if "raw.githubusercontent.com/GHUSER" in url else inner(url, timeout, retries)
+            return site if "raw.githubusercontent.com/STARMEXXX" in url else inner(url, timeout, retries)
 
         with tempfile.TemporaryDirectory() as tmp:
             rc, out = self.run_main(tmp, fetch)
