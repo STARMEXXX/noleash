@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-  <img src="assets/hero.svg" alt="noleash - your own uncensored AI, one command" width="100%">
-</p>
-
-<p align="center">
   <b>The strongest uncensored AI your computer can run.</b> It installs with one command, runs offline,<br>
   lives in your Telegram and writes posts in your voice.
 </p>
